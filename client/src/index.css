@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Chart colours: validated colour-blind-safe palette, with its own steps for dark mode. */
+:root {
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac;
+  --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647; --c-other: #9a9a9a;
+  --surface: #ffffff; --grid: #e7e7e7; --axis: #666666; --ink: #191919;
+}
+.dark {
+  color-scheme: dark;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b;
+  --c6: #0aac23; --c7: #9887ef; --c8: #eb6263; --c-other: #7a7a7a;
+  --surface: #0f172a; --grid: #1e293b; --axis: #94a3b8; --ink: #f1f5f9;
+}
+
+@layer base {
+  body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; }
+}
+
+@utility btn {
+  @apply cursor-pointer rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900; }
+  .input { @apply mt-1 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-indigo-500 focus:outline-2 focus:outline-indigo-500/30 dark:border-slate-700 dark:bg-slate-950; }
+  .label { @apply block text-sm font-medium text-slate-600 dark:text-slate-400; }
+  .btn-primary { @apply btn bg-indigo-600 text-white hover:bg-indigo-700; }
+  .btn-ghost { @apply btn border border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800; }
+}
